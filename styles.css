@@ -1,0 +1,649 @@
+/* ===== Paleta y tipografía ===== */
+:root {
+    --bg: #0a0a0a;
+    --fg: #ffffff;
+    --accent-yellow: #FFD700;
+    --muted: #1a1a1a;
+    --maxwidth: 1100px;
+    --radius: 8px;
+    --transition: 300ms;
+    font-family: "Inter", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    font-size: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    height: auto
+}
+
+/* ===== Layout ===== */
+.container {
+    max-width: var(--maxwidth);
+    margin: 0 auto;
+    padding: 28px;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    backdrop-filter: blur(4px);
+    background: rgba(20, 20, 20, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Full width stripe under header */
+.full-bleed-stripe {
+    width: 100%;
+    background: var(--accent-yellow);
+    color: #000;
+    font-style: italic;
+    text-align: center;
+    padding: 12px 10px;
+    box-sizing: border-box;
+    font-size: 32px;
+}
+.full-bleed-stripe .stripe-inner {
+    max-width: var(--maxwidth);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Full width image that always spans the viewport width */
+.full-bleed-image {
+    width: 100%;
+    box-sizing: border-box;
+    /* controlled height so the image doesn't take too much vertical space */
+    height: clamp(220px, 28vh, 360px);
+    overflow: hidden;
+    margin-bottom: 0; /* asegurar que no quede espacio debajo */
+}
+.full-bleed-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* crop visually to keep a nice composition */
+}
+
+/* Reset posible margen entre bloques principales */
+main { margin: 0; }
+
+/* Quitar márgenes entre franja, imagen panorámica y sección de inicio */
+.full-bleed-stripe { margin: 0; }
+.full-bleed-image { margin: 0; }
+#inicio { padding-top: 0; }
+#inicio .container { padding-top: 0; }
+
+.nav-inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 20px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* .logo rules removed (not used in HTML) */
+
+.brand h1 {
+    font-size: 18px;
+    margin: 0;
+    letter-spacing: 0.5px
+}
+
+nav {
+    margin-left: auto;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+nav a { white-space: nowrap; }
+
+nav a {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--fg)
+}
+
+nav a:hover {
+    background: var(--muted)
+}
+
+.socials {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-cta {
+    background: #FFD700;
+    color: #000;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    font-size: 20px;
+    padding: 8px
+}
+
+/* ===== Hero ===== */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 48px 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+}
+
+.hero .hero-media {
+    width: 100%;
+    height: 360px;
+    background: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ddd;
+}
+
+.hero h2 {
+    font-size: 32px;
+    margin: 6px 0 8px
+}
+
+.hero p {
+    max-width: 760px;
+    margin: 0 0 12px;
+    color: #e0e0e0
+}
+
+/* Specific styling for the #inicio section: white background and black text */
+#inicio {
+    background: #ffffff;
+    color: #000000;
+}
+#inicio h1,
+#inicio h2,
+#inicio p,
+#inicio .lead,
+#inicio a {
+    color: #000000;
+}
+#inicio .btn-cta {
+    /* keep the button look (yellow bg) but ensure text is readable */
+    color: #000000;
+}
+
+/* Evitar el pequeño espacio causado por la animación de reveal (translateY)
+   El script añade inline `transform: translateY(8px)` y `opacity:0` a las secciones
+   al iniciar la página; eso desplaza visualmente #inicio hacia abajo y deja un gap
+   entre la imagen full-bleed y la sección. Forzamos aquí estado visible para #inicio. */
+#inicio {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important; /* desactivar la transición aquí para evitar parpadeos */
+}
+
+h3 {
+    font-size: 20px;
+    margin: 0 0 8px
+}
+
+.lead {
+    color: #cccccc;
+    margin-bottom: 14px
+}
+
+.grid {
+    display: grid;
+    gap: 18px
+}
+
+.grid.cols-2 {
+    grid-template-columns: 1fr 1fr
+}
+
+/* Estilos específicos para las imágenes en la sección "El Proyecto" */
+.project-image-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+}
+.project-image-card .project-image,
+.project-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+    max-height: 420px; /* controlar altura máxima para que no corten en desktop */
+    display: block;
+}
+
+/* Responsive: en pantallas pequeñas apilar columnas y permitir imágenes más altas */
+@media (max-width: 900px) {
+    .grid.cols-2 {
+        grid-template-columns: 1fr;
+    }
+    .project-image {
+        max-height: none;
+    }
+}
+
+.card {
+
+/* ===== Comentarios (contacto) ===== */
+.comment-form input,
+.comment-form textarea {
+    border: 1px solid rgba(255,255,255,0.08);
+    background: transparent;
+    color: inherit;
+    border-radius: 6px;
+}
+.comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.comment-item {
+    background: rgba(255,255,255,0.02);
+    padding: 12px;
+    border-radius: 8px;
+}
+.comment-meta {
+    font-size: 13px;
+    color: #FFD700;
+    margin-bottom: 6px;
+}
+.comment-body {
+    color: #e6e6e6;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .comment-item { padding: 10px; }
+}
+    background: #1a1a1a;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4)
+}
+
+/* ===== Transmedia (narrative scroll) ===== */
+.transmedia-act {
+    padding: 36px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+}
+
+/* Hacer que la sección transmedia tenga fondo blanco y texto negro (solo para textos) */
+#transmedia {
+    background: #ffffff;
+    color: #000000;
+}
+#transmedia h1,
+#transmedia p,
+#transmedia .lead,
+#transmedia h4,
+#transmedia h5 {
+    color: #000000;
+}
+
+/* Las tarjetas dentro de transmedia deben tener fondo oscuro pero texto blanco */
+#transmedia .transmedia-act.card {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+#transmedia .transmedia-act h4,
+#transmedia .transmedia-act p {
+    color: #ffffff;
+}
+
+/* Posicionar la estrella en la esquina superior derecha de cada acto */
+.transmedia-act {
+    color: #ffffff; /* texto dentro de cada acto en blanco */
+}
+
+/* Títulos de los actos con flexbox para alinear título y estrella en la misma línea */
+.act-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 0 12px 0;
+}
+
+.act-title .act-star-inline {
+    width: 32px; /* tamaño de la estrella */
+    height: auto;
+    flex-shrink: 0;
+    opacity: 0.95;
+    filter: drop-shadow(0 1px 4px rgba(0,0,0,0.3));
+}
+
+/* Gallery específica para la columna derecha de la crónica */
+.cronica-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.cronica-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 600px) {
+    .cronica-gallery .mini-thumbs {
+        grid-template-columns: 1fr; /* apilar miniaturas en móvil */
+    }
+}
+
+/* Separación entre la crónica y el acto siguiente (Presente) */
+.cronica-grid { margin-bottom: 22px; }
+
+/* Videopodcast: GIF + Audio styling */
+.videopodcast-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.videopodcast-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.videopodcast-gif {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    overflow: visible;
+    background: transparent;
+    min-height: auto;
+    max-height: none;
+    padding: 8px 0;
+}
+
+.videopodcast-gif img {
+    width: auto;
+    height: auto;
+    max-width: 120px;
+    max-height: 120px;
+    object-fit: contain;
+    display: block;
+}
+
+.videopodcast-audio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.videopodcast-audio audio {
+    background: transparent;
+    color: #fff;
+    border-radius: 6px;
+}
+
+/* Responsive: en móvil apilar GIF y audio verticalmente */
+@media (max-width: 768px) {
+    .videopodcast-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .videopodcast-gif img {
+        max-width: 100px;
+        max-height: 100px;
+    }
+}
+
+/* Poemas en la sección Transmedia */
+.poemas-section {
+    color: #ffffff;
+}
+
+.poem-card {
+    padding: 24px;
+}
+
+.poem-card h3 {
+    font-size: 20px;
+    margin: 0 0 16px 0;
+    font-weight: 700;
+}
+
+.poem-card p {
+    margin: 6px 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ffffff;
+}
+
+.poem-card p i {
+    font-style: italic;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .poemas-section {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.tm-past {
+    background: #1a1a1a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1)
+}
+
+.tm-present {
+    background: linear-gradient(180deg, #1a1a1a, #151515)
+}
+
+.tm-future {
+    background: linear-gradient(180deg, #151515, #1a1a1a);
+    border-left: 6px solid var(--accent-brick)
+}
+
+.video-embed {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden
+}
+
+/* .mini-grid removed (not used) */
+
+/* ===== Gallery lightbox ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer
+}
+
+.gallery-item img {
+    transition: transform var(--transition)
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04)
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 120;
+}
+
+.lightbox.open {
+    display: flex
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 80%
+}
+
+/* ===== Footer ===== */
+footer {
+    padding: 28px 0;
+    text-align: center;
+    font-size: 14px;
+    color: #cccccc
+}
+
+.credits {
+    opacity: 0.9;
+    margin-top: 8px
+}
+
+/* ===== Responsive ===== */
+@media (max-width:900px) {
+    .nav-inner {
+        padding: 8px 12px
+    }
+
+    nav {
+        display: none
+    }
+
+    .menu-toggle {
+        display: inline-block;
+        margin-left: auto
+    }
+
+    .hero {
+        padding: 28px 12px
+    }
+
+    .hero .hero-media {
+        height: 220px
+    }
+
+    /* .mini-grid responsive rule removed */
+}
+
+/* ===== Galería: fondo blanco y captions ===== */
+#galeria {
+    background: #ffffff;
+    color: #000000;
+}
+#galeria .container {
+    padding: 28px;
+}
+#galeria .card {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+#galeria .gallery-item {
+    background: transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+.gallery-caption {
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #222222;
+    background: transparent;
+}
+.gallery-item img { display:block; width:100%; height:auto; }
+
+@media (max-width: 600px) {
+    .gallery-caption { font-size: 13px; }
+}
+
+/* ===== Participa: fondo blanco general con cards oscuros ===== */
+#participa {
+    background: #ffffff;
+    color: #000000;
+}
+#participa h1,
+#participa .lead {
+    color: #000000;
+}
+#participa .card {
+    background: #1a1a1a;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+#participa .card p {
+    color: #ffffff;
+}
+#participa .btn-cta {
+    background: #FFD700;
+    color: #000000;
+    margin-right: 10px;
+}
+/* Asegurar que la imagen se vea completa sin cropping */
+#participa .project-image {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+}
